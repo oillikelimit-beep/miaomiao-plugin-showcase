@@ -617,7 +617,7 @@ body::after{
   position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   transform:translate(-50%,20px);z-index:60;padding:13px 26px;border-radius:99px;opacity:0;pointer-events:none;
   background:var(--rose);color:#fff;font-size:15px;font-weight:600;box-shadow:0 16px 36px rgba(120,20,55,.4);
-  transition:all .45s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;max-width:92vw;
+  transition:all .45s cubic-bezier(.34,1.56,.64,1);white-space:normal;text-align:center;line-height:1.55;max-width:min(92vw,520px);
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* flow: next-step button lights up when its moment comes; scene never auto-jumps past reading/interaction */
@@ -1062,6 +1062,92 @@ body.scrolled .lights{opacity:.45}
 @media(prefers-reduced-motion:reduce){
   .giftTeaser,.giftBubble,.giftBubble .arr,#cardNext.giftReady,#cardNext.giftReady svg,
   .giftStage::before,.giftStage::after,.giftStage .giftBoxBtn,.giftHint{animation:none!important}
+}
+
+/* ===== 改名字（制作模式） ===== */
+.toast{z-index:120}
+#chapterTag{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.makerBtn{
+  position:fixed;right:16px;z-index:31;
+  bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  width:56px;min-height:60px;padding:8px 0;
+  border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--rose);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  font-size:11.5px;font-weight:700;letter-spacing:.08em;
+  box-shadow:0 10px 26px rgba(184,58,94,.16);opacity:.94;
+  transition:transform .35s cubic-bezier(.34,1.8,.64,1),opacity .3s;
+}
+.makerBtn svg{width:17px;height:17px;flex:none}
+.makerBtn:hover{transform:translateY(-2px);opacity:1}
+.makerBtn:active{transform:scale(.95)}
+body.recipientMode .makerBtn{display:none}
+body.scrolled .makerBtn{opacity:.55}
+.makerOverlay{
+  position:fixed;inset:0;z-index:95;display:none;place-items:end center;
+  background:rgba(62,18,40,.46);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  padding:18px 14px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+.makerOverlay.show{display:grid}
+.makerSheet{
+  width:min(560px,100%);max-height:min(92dvh,860px);overflow-y:auto;overscroll-behavior:contain;
+  border-radius:30px;border:1px solid var(--line);box-shadow:var(--shadow);
+  background:linear-gradient(170deg,var(--card-solid),var(--bg2));color:var(--ink);
+  padding:26px 24px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  animation:makerIn .5s cubic-bezier(.22,1.3,.36,1) both;scrollbar-width:none;
+}
+.makerSheet::-webkit-scrollbar{display:none}
+@keyframes makerIn{from{opacity:0;transform:translateY(36px) scale(.97)}to{opacity:1;transform:none}}
+@media(min-width:640px){.makerOverlay{place-items:center}}
+.makerHead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:6px}
+.makerHead h2{font-size:24px;font-weight:900;text-align:left;color:var(--rose)}
+.makerHead p{margin:6px 0 0;font-size:14px;line-height:1.7;color:var(--ink-soft)}
+.makerClose{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:var(--card);color:var(--rose);font-size:19px;line-height:1;display:grid;place-items:center}
+.makerGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.makerField{display:flex;flex-direction:column;gap:7px;min-width:0}
+.makerField.wide{grid-column:1/-1}
+.makerField label{font-size:13.5px;font-weight:700;letter-spacing:.08em;color:var(--rose)}
+.makerField label small{font-weight:400;letter-spacing:0;color:var(--ink-soft)}
+.makerField input,.makerField textarea{
+  width:100%;border-radius:15px;border:1px solid var(--line);background:var(--card-solid);
+  color:var(--ink);font-family:inherit;font-size:16px;padding:13px 15px;outline:none;min-height:50px;
+}
+.makerField textarea{line-height:1.75;resize:vertical;min-height:82px}
+.makerField input:focus,.makerField textarea:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(242,123,167,.22)}
+.makerPreview{
+  margin-top:18px;border-radius:22px;padding:20px 22px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(165deg,#ffd9e6,#ffb9d2 58%,#f78fb4);color:#6d1f3d;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 16px 34px rgba(184,58,94,.26);
+}
+@media(prefers-color-scheme:dark){.makerPreview{background:linear-gradient(165deg,#6b3049,#55253c 58%,#472036);color:#ffe9f0}}
+.makerPreview .pvTo{margin:0;font-family:var(--hand);font-size:27px;color:var(--rose)}
+.makerPreview .pvTitle{margin:8px 0 0;font-size:19px;font-weight:900;line-height:1.55}
+.makerPreview .pvMsg{margin:10px auto 0;max-width:30em;font-size:14.5px;line-height:1.85;opacity:.88;white-space:pre-wrap;word-break:break-word}
+.makerPreview .pvFrom{margin:12px 0 0;font-size:14px}
+.makerPreview .pvFrom b{font-family:var(--hand);font-weight:400;font-size:23px;color:var(--pink-deep)}
+.makerLinkBox{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.makerLinkBox label{font-size:13.5px;font-weight:700;letter-spacing:.08em;color:var(--rose)}
+.makerLinkBox input{
+  width:100%;border-radius:15px;border:1px solid var(--line);background:var(--card-solid);
+  color:var(--ink);font-family:inherit;font-size:15px;padding:12px 15px;outline:none;min-height:50px;
+}
+.makerLinkBox input:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(242,123,167,.22)}
+.makerLinkBox label small{font-weight:400;letter-spacing:0;color:var(--ink-soft)}
+.makerLinkBox textarea{
+  width:100%;border-radius:15px;border:1.5px dashed var(--line);background:var(--card);
+  color:var(--ink-soft);font-family:var(--mono);font-size:12.5px;line-height:1.7;
+  padding:12px 14px;outline:none;resize:none;min-height:64px;word-break:break-all;
+}
+.makerHint{margin:8px 2px 0;font-size:13px;line-height:1.8;color:var(--ink-soft)}
+.makerHint b{color:var(--rose)}
+.makerActions{display:flex;flex-wrap:wrap;gap:11px;margin-top:18px}
+.makerActions .btn{flex:1 1 200px;padding:0 20px}
+.makerActions .btn.small{flex:1 1 130px;min-height:50px;font-size:15px}
+@media(max-width:640px){
+  .makerSheet{padding:22px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .makerGrid{gap:12px}
+  .makerBtn{right:10px}
 }
 </style>
 </head>
@@ -1638,6 +1724,68 @@ body.scrolled .lights{opacity:.45}
   </div>
 </div>
 
+<button class="makerBtn" id="makerBtn" type="button" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 114 4L7.5 20.5 2 22l1.5-5.5z"/></svg>
+  改名字
+</button>
+
+<div class="makerOverlay" id="makerOverlay">
+  <section class="makerSheet" role="dialog" aria-modal="true" aria-labelledby="makerTitle">
+    <div class="makerHead">
+      <div>
+        <h2 id="makerTitle">改名字</h2>
+        <p>谁发的、给谁的，都可以直接改。边填边预览，整页信封、信纸、蛋糕和礼物卡会一起换。</p>
+      </div>
+      <button class="makerClose" id="makerClose" type="button" aria-label="关闭改名字">×</button>
+    </div>
+
+    <div class="makerGrid">
+      <div class="makerField">
+        <label for="mkTo">给谁 <small>收件人</small></label>
+        <input id="mkTo" type="text" maxlength="12" autocomplete="off" placeholder="比如：XX">
+      </div>
+      <div class="makerField">
+        <label for="mkFrom">谁发的 <small>署名</small></label>
+        <input id="mkFrom" type="text" maxlength="12" autocomplete="off" placeholder="比如：XX">
+      </div>
+      <div class="makerField">
+        <label for="mkAge">年龄</label>
+        <input id="mkAge" type="number" inputmode="numeric" min="1" max="120" step="1" placeholder="16">
+      </div>
+      <div class="makerField">
+        <label for="mkNick">亲切称呼 <small>可不填</small></label>
+        <input id="mkNick" type="text" maxlength="8" autocomplete="off" placeholder="自动取名字后两字">
+      </div>
+      <div class="makerField wide">
+        <label for="mkMsg">祝福语 <small>可不填，填了会写进信里；可用 {name} 和 {from}</small></label>
+        <textarea id="mkMsg" maxlength="160" placeholder="留空就用原来那封信的话。比如：愿{name}这一岁，笑容比雪花还多。"></textarea>
+      </div>
+    </div>
+
+    <div class="makerPreview" aria-live="polite">
+      <p class="pvTo" id="pvTo">致 · XX</p>
+      <p class="pvTitle" id="pvTitle">XX，十六岁生日快乐</p>
+      <p class="pvMsg" id="pvMsg">雪落下来的时候，我想把这句话认真说给你听——十六岁快乐，XX。</p>
+      <p class="pvFrom">这封信，来自 <b id="pvFrom">XX</b></p>
+    </div>
+
+    <div class="makerLinkBox">
+      <label for="mkBase">这页的分享链接 <small>粘进来就能生成完整链接，可不填</small></label>
+      <input id="mkBase" type="url" autocomplete="off" placeholder="粘贴分享链接（可选）">
+      <label for="mkLink" id="mkLinkLabel">带名字的链接参数</label>
+      <textarea id="mkLink" readonly rows="3" aria-label="生成的链接"></textarea>
+    </div>
+    <p class="makerHint">把分享链接粘到上面，下面就是<b>可直接发送的完整链接</b>；不粘也可以，只复制参数、粘到分享链接后面。对方打开就是改好的名字，而且看不到这个「改名字」入口。想再改时，长按左上角的章节标签就能打开。</p>
+
+    <div class="makerActions">
+      <button class="btn" type="button" id="mkCopyLink">复制链接参数</button>
+      <button class="btn ghost small" type="button" id="mkPreviewRecipient">预览收件人视角</button>
+      <button class="btn ghost small" type="button" id="mkReset">恢复默认</button>
+      <button class="btn ghost small" type="button" id="mkDone">完成</button>
+    </div>
+  </section>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1646,6 +1794,175 @@ body.scrolled .lights{opacity:.45}
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var scenes = Array.prototype.slice.call(document.querySelectorAll("[data-scene]"));
 var current = 0;
+
+/* ---------- 改名字：链接参数 ?to=收件人&from=署名（兼容 ?name=） ---------- */
+var DEFAULT_CFG = {to:"XX", from:"XX", nick:"", age:16, msg:""};
+function cleanName(v,max){
+  return (v||"").replace(/[\u0000-\u001f<>]/g,"").trim().slice(0,max||12);
+}
+function cleanMsg(v){
+  return (v||"").replace(/[\u0000-\u0008\u000b-\u001f<>]/g,"").trim().slice(0,160);
+}
+function cnAge(n){
+  var d = "零一二三四五六七八九";
+  if(n < 10) return d.charAt(n);
+  if(n < 20) return "十" + (n % 10 ? d.charAt(n % 10) : "");
+  if(n < 100) return d.charAt(Math.floor(n / 10)) + "十" + (n % 10 ? d.charAt(n % 10) : "");
+  var h = Math.floor(n / 100), r = n % 100;
+  if(!r) return d.charAt(h) + "百";
+  if(r < 10) return d.charAt(h) + "百零" + d.charAt(r);
+  if(r < 20) return d.charAt(h) + "百一" + cnAge(r);
+  return d.charAt(h) + "百" + cnAge(r);
+}
+function deriveShort(to,nick){
+  if(nick) return nick;
+  if(to.length >= 3 && /^[\u3400-\u9fff]+$/.test(to)) return to.slice(-2);
+  return to.split(/\s+/)[0];
+}
+var urlParams = new URLSearchParams(window.location.search);
+var hasNameParams = ["to","name","from","sender","nick","nickname","age","msg","blessing"]
+  .some(function(k){ return urlParams.has(k); });
+var editParam = urlParams.get("edit") === "1" || urlParams.get("maker") === "1";
+var ageParam = parseInt(urlParams.get("age"),10);
+var cfg = {
+  to: cleanName(urlParams.get("to") || urlParams.get("name")) || DEFAULT_CFG.to,
+  from: cleanName(urlParams.get("from") || urlParams.get("sender")) || DEFAULT_CFG.from,
+  nick: cleanName(urlParams.get("nick") || urlParams.get("nickname"),8),
+  age: (ageParam >= 1 && ageParam <= 120) ? ageParam : DEFAULT_CFG.age,
+  msg: cleanMsg(urlParams.get("msg") || urlParams.get("blessing"))
+};
+var recipientView = hasNameParams && !editParam;
+var cardsReady = false, candlesReady = false;
+
+function shortName(){ return deriveShort(cfg.to,cfg.nick); }
+function ageCn(){ return cnAge(cfg.age); }
+function candleCount(){ return Math.min(cfg.age,36); }
+function escHtml(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function resolvePlaceholders(s){
+  return String(s).split("{name}").join(shortName()).split("{to}").join(cfg.to)
+    .split("{from}").join(cfg.from).split("{age}").join(String(cfg.age));
+}
+function personalize(str,html){
+  var to = html ? escHtml(cfg.to) : cfg.to;
+  var from = html ? escHtml(cfg.from) : cfg.from;
+  var nick = html ? escHtml(shortName()) : shortName();
+  var s = String(str);
+  s = s.split("XX").join(to);
+  s = s.split("XX").join(nick);
+  s = s.split("XX").join(from);
+  s = s.split("十 六").join(ageCn().split("").join(" "));
+  s = s.split("十六").join(ageCn());
+  s = s.replace(/(^|[^\d])16(?!\d)/g,"$1" + cfg.age);
+  if(s.trim() === "苗") s = s.replace("苗",shortName().charAt(0));
+  if(s.trim() === "凡") s = s.replace("凡",cfg.from.charAt(0));
+  return s;
+}
+function blessingText(){
+  var msg = resolvePlaceholders(cfg.msg);
+  if(msg) return cfg.to + "，" + cfg.age + "岁生日快乐，也祝你圣诞快乐！" + msg + " ——" + cfg.from;
+  return cfg.to + "，" + cfg.age + "岁生日快乐，也祝你圣诞快乐！"
+    + "愿圣诞的雪替你保存愿望，愿" + ageCn() + "岁的每一天都有光落在你走的路上。"
+    + "冬天的第一条围巾，想围在你脖子上。——" + cfg.from;
+}
+function buildLink(){
+  var baseEl = document.getElementById("mkBase");
+  var base = baseEl ? baseEl.value.trim() : "";
+  if(!base) return buildQuery();
+  try{
+    var u = new URL(base);
+    u.search = buildQuery().slice(1);
+    return u.toString();
+  }catch(e){
+    var hash = "", hi = base.indexOf("#");
+    if(hi >= 0){ hash = base.slice(hi); base = base.slice(0,hi); }
+    return base.split("?")[0] + buildQuery() + hash;
+  }
+}
+function buildQuery(){
+  var p = new URLSearchParams();
+  p.set("to",cfg.to); p.set("from",cfg.from); p.set("age",String(cfg.age));
+  if(cfg.nick) p.set("nick",cfg.nick);
+  if(cfg.msg) p.set("msg",cfg.msg);
+  return "?" + p.toString();
+}
+
+/* 原文快照：每次改名都从原文重新替换，可反复改、也可恢复默认 */
+var DYNAMIC_SKIP = "#makerOverlay,#makerBtn,#candleMsg,#giftHint,#giftBubble,#chapterTag,#toast,#musicLabel,#cardTitle,#cardText,#cardNo,#wishEcho";
+var textSnapshot = [];
+(function(){
+  var walker = document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  var node;
+  while((node = walker.nextNode())){
+    var p = node.parentElement;
+    if(!p || /SCRIPT|STYLE/.test(p.tagName)) continue;
+    if(p.closest(DYNAMIC_SKIP)) continue;
+    if(!node.nodeValue.trim()) continue;
+    textSnapshot.push([node,node.nodeValue]);
+  }
+})();
+var attrSnapshot = [];
+document.querySelectorAll("[aria-label],[alt],[title],[placeholder]").forEach(function(el){
+  if(el.closest(DYNAMIC_SKIP)) return;
+  ["aria-label","alt","title","placeholder"].forEach(function(a){
+    if(el.hasAttribute(a)) attrSnapshot.push([el,a,el.getAttribute(a)]);
+  });
+});
+var letterLines = Array.prototype.slice.call(document.querySelectorAll(".letterPaper .letterLine"));
+var letterOriginals = letterLines.map(function(el){ return el.textContent; });
+
+function updateMakerPreview(){
+  var pvTo = document.getElementById("pvTo");
+  if(!pvTo) return;
+  pvTo.textContent = "致 · " + cfg.to;
+  document.getElementById("pvTitle").textContent = shortName() + "，" + ageCn() + "岁生日快乐";
+  document.getElementById("pvMsg").textContent = cfg.msg
+    ? resolvePlaceholders(cfg.msg)
+    : "雪落下来的时候，我想把这句话认真说给你听——" + ageCn() + "岁快乐，" + shortName() + "。";
+  document.getElementById("pvFrom").textContent = cfg.from;
+  document.getElementById("mkLink").value = buildLink();
+  var baseEl = document.getElementById("mkBase");
+  var hasBase = !!(baseEl && baseEl.value.trim());
+  document.getElementById("mkLinkLabel").textContent =
+    hasBase ? "完整链接（可直接发送）" : "带名字的链接参数";
+  document.getElementById("mkCopyLink").textContent =
+    hasBase ? "复制完整链接" : "复制链接参数";
+}
+function applyConfig(){
+  textSnapshot.forEach(function(pair){ pair[0].nodeValue = personalize(pair[1]); });
+  attrSnapshot.forEach(function(t){ t[0].setAttribute(t[1],personalize(t[2])); });
+  document.title = cfg.to + " · " + cfg.age + "岁生日快乐";
+  var kicker = document.querySelector(".cakeScene .kicker");
+  if(kicker) kicker.textContent = cnAge(candleCount()).split("").join(" ") + " 根 蜡 烛 · 一 根 都 不 少";
+  if(letterLines.length){
+    if(cfg.msg){
+      var chunks = resolvePlaceholders(cfg.msg).split(/\n+/)
+        .map(function(s){ return s.trim(); }).filter(Boolean);
+      if(chunks.length > letterLines.length)
+        chunks = chunks.slice(0,letterLines.length - 1)
+          .concat(chunks.slice(letterLines.length - 1).join(" "));
+      letterLines.forEach(function(el,i){
+        if(i < chunks.length){ el.textContent = chunks[i]; el.style.display = ""; }
+        else { el.textContent = ""; el.style.display = "none"; }
+      });
+    } else {
+      letterLines.forEach(function(el,i){
+        el.textContent = personalize(letterOriginals[i]);
+        el.style.display = "";
+      });
+    }
+  }
+  if(cardsReady) renderCard();
+  if(candlesReady){
+    if(candleEls.length !== candleCount()){ buildCandles(candleCount()); updateCandles(); }
+    else if(litCount() > 0) updateCandles();
+  }
+  document.body.classList.toggle("recipientMode",recipientView);
+  updateMakerPreview();
+}
+applyConfig();
 
 /* ---------- fairy lights ---------- */
 (function(){
@@ -1902,25 +2219,33 @@ document.getElementById("sealBtn").addEventListener("click",function(){
 var candleBox = document.getElementById("candles");
 var candleMsg = document.getElementById("candleMsg");
 var candleEls = [];
-for(var row=0;row<2;row++){
-  var rowEl = document.createElement("div");
-  rowEl.className = "candleRow";
-  for(var k=0;k<8;k++){
-    (function(idx){
-      var b = document.createElement("button");
-      b.type="button"; b.className="candle";
-      b.setAttribute("aria-label","第 " + (idx+1) + " 根蜡烛，点一下吹灭或点亮");
-      b.innerHTML = '<span class="smoke"></span><span class="flame"></span><span class="wick"></span><span class="stick"></span>';
-      b.addEventListener("click",function(){
-        b.classList.toggle("out");
-        updateCandles();
-      });
-      rowEl.appendChild(b);
-      candleEls.push(b);
-    })(row*8+k);
+function buildCandles(count){
+  candleBox.innerHTML = "";
+  candleEls = [];
+  var rows = Math.ceil(count / 8);
+  for(var row=0;row<rows;row++){
+    var rowEl = document.createElement("div");
+    rowEl.className = "candleRow";
+    var inRow = Math.min(8,count - row * 8);
+    for(var k=0;k<inRow;k++){
+      (function(idx){
+        var b = document.createElement("button");
+        b.type="button"; b.className="candle";
+        b.setAttribute("aria-label","第 " + (idx+1) + " 根蜡烛，点一下吹灭或点亮");
+        b.innerHTML = '<span class="smoke"></span><span class="flame"></span><span class="wick"></span><span class="stick"></span>';
+        b.addEventListener("click",function(){
+          b.classList.toggle("out");
+          updateCandles();
+        });
+        rowEl.appendChild(b);
+        candleEls.push(b);
+      })(row*8+k);
+    }
+    candleBox.appendChild(rowEl);
   }
-  candleBox.appendChild(rowEl);
 }
+buildCandles(candleCount());
+candlesReady = true;
 function litCount(){ return candleEls.filter(function(c){ return !c.classList.contains("out"); }).length; }
 var candlesCelebrated = false;
 function updateCandles(){
@@ -1931,12 +2256,12 @@ function updateCandles(){
     candlesCelebrated = false;
     goWishBtn.classList.remove("ready");
     document.body.classList.remove("candlesOut");
-    candleMsg.innerHTML = lit===16
-      ? "十六根蜡烛都点亮了<small>点一点任意一根，或者一口气全部吹灭</small>"
+    candleMsg.innerHTML = lit===candleEls.length
+      ? cnAge(candleEls.length) + "根蜡烛都点亮了<small>点一点任意一根，或者一口气全部吹灭</small>"
       : "还剩 " + lit + " 根亮着<small>慢慢来，愿望不着急</small>";
     return;
   }
-  candleMsg.innerHTML = "愿望收好了，星星都听见了<small>十六岁的这一年，一定亮堂堂的</small>";
+  candleMsg.innerHTML = "愿望收好了，星星都听见了<small>" + ageCn() + "岁的这一年，一定亮堂堂的</small>";
   if(candlesCelebrated) return;
   candlesCelebrated = true;
   document.body.classList.add("candlesOut");
@@ -1953,6 +2278,7 @@ function updateCandles(){
     }
   }, reduced?300:2100);
 }
+updateCandles();
 var blowing = false;
 document.getElementById("blowBtn").addEventListener("click",function(){
   if(blowing || litCount()===0) return;
@@ -1987,7 +2313,7 @@ document.getElementById("blowBtn").addEventListener("click",function(){
 })();
 document.getElementById("relightBtn").addEventListener("click",function(){
   document.body.classList.remove("candlesOut");
-  candleEls.forEach(function(c,i){ setTimeout(function(){ c.classList.remove("out"); if(i===15) updateCandles(); }, reduced?0:i*60); });
+  candleEls.forEach(function(c,i){ setTimeout(function(){ c.classList.remove("out"); if(i===candleEls.length-1) updateCandles(); }, reduced?0:i*60); });
 });
 
 /* ---------- wish stars ---------- */
@@ -2014,7 +2340,7 @@ starPos.forEach(function(p,i){
   b.addEventListener("click",function(){
     var r=b.getBoundingClientRect();
     firework(r.left+r.width/2, r.top+r.height/2);
-    wishEcho.textContent = wishLines[wishIdx++ % wishLines.length];
+    wishEcho.textContent = personalize(wishLines[wishIdx++ % wishLines.length]);
   });
   sky.appendChild(b);
 });
@@ -2053,7 +2379,7 @@ document.getElementById("wishBtn").addEventListener("click",function(){
     setTimeout(function(){ firework(targetX-90,targetY+36); },260);
     wishEcho.textContent = text
       ? "「" + text + "」——已经挂在圣诞夜的星星上了。"
-      : wishLines[wishIdx++ % wishLines.length];
+      : personalize(wishLines[wishIdx++ % wishLines.length]);
     input.value="";
     /* stay and read the echo; light up the next-step button instead of jumping */
     setTimeout(function(){
@@ -2086,8 +2412,8 @@ CARDS.forEach(function(){ var i=document.createElement("i"); cardDots.appendChil
 function renderCard(){
   var c=CARDS[cardIdx];
   document.getElementById("cardIcon").innerHTML=ICONS[c.icon];
-  document.getElementById("cardTitle").textContent=c.title;
-  document.getElementById("cardText").innerHTML=c.text;
+  document.getElementById("cardTitle").textContent=personalize(c.title);
+  document.getElementById("cardText").innerHTML=personalize(c.text,true);
   Array.prototype.forEach.call(cardDots.children,function(d,i){ d.classList.toggle("on",i===cardIdx); });
   var _cn=document.getElementById("cardNext"), _last=cardIdx===CARDS.length-1;
   _cn.classList.toggle("giftReady",_last);
@@ -2107,6 +2433,7 @@ function flipTo(next){
   setTimeout(function(){ flipping = false; }, reduced?60:560);
 }
 renderCard();
+cardsReady = true;
 document.getElementById("cardNext").addEventListener("click",function(){
   if(cardIdx<CARDS.length-1) flipTo(cardIdx+1);
   else go(6);
@@ -2187,8 +2514,8 @@ function showToast(msg){
   toastTimer=setTimeout(function(){ toast.classList.remove("show"); },2400);
 }
 document.querySelectorAll(".copyBtn").forEach(function(btn){ btn.addEventListener("click",function(){
-  var text="XX，16岁生日快乐，也祝你圣诞快乐！愿圣诞的雪替你保存愿望，愿十六岁的每一天都有光落在你走的路上。冬天的第一条围巾，想围在你脖子上。——XX";
-  function done(){ showToast("祝福复制好了，去发给XX吧"); confettiRain(); }
+  var text=blessingText();
+  function done(){ showToast("祝福复制好了，去发给"+shortName()+"吧"); confettiRain(); }
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(done,function(){ fallback(); });
   } else fallback();
@@ -2231,7 +2558,7 @@ if(snowmanZone) snowmanZone.addEventListener("click",function(){
   snowmanZone.classList.add("snowmanHop");
   var c=zoneCenter(snowmanZone);
   burst(c[0],c[1]-30,26,5.5,"heart");
-  showToast("雪人说：XX，十六岁快乐");
+  showToast("雪人说："+shortName()+"，"+ageCn()+"岁快乐");
 });
 var treeZone=document.getElementById("treeZone");
 if(treeZone) treeZone.addEventListener("click",function(){
@@ -2298,6 +2625,83 @@ if(trainZone) trainZone.addEventListener("click",function(){
       enableGyro();
     }
   },{once:true,passive:true});
+})();
+
+/* ---------- 改名字面板 ---------- */
+(function(){
+  var overlay = document.getElementById("makerOverlay");
+  var mkTo = document.getElementById("mkTo"), mkFrom = document.getElementById("mkFrom");
+  var mkAge = document.getElementById("mkAge"), mkNick = document.getElementById("mkNick");
+  var mkMsg = document.getElementById("mkMsg"), mkLink = document.getElementById("mkLink");
+  function syncInputs(){
+    mkTo.value = cfg.to; mkFrom.value = cfg.from;
+    mkAge.value = cfg.age; mkNick.value = cfg.nick; mkMsg.value = cfg.msg;
+  }
+  function openMaker(){
+    syncInputs(); applyConfig();
+    overlay.classList.add("show");
+  }
+  function closeMaker(){ overlay.classList.remove("show"); }
+  document.getElementById("makerBtn").addEventListener("click",openMaker);
+  document.getElementById("makerClose").addEventListener("click",closeMaker);
+  document.getElementById("mkDone").addEventListener("click",function(){
+    closeMaker(); showToast("改好了，整页都是新名字了");
+  });
+  overlay.addEventListener("click",function(e){ if(e.target === overlay) closeMaker(); });
+  document.addEventListener("keydown",function(e){
+    if(e.key === "Escape" && overlay.classList.contains("show")) closeMaker();
+  });
+  [mkTo,mkFrom,mkAge,mkNick,mkMsg].forEach(function(input){
+    input.addEventListener("input",function(){
+      cfg.to = cleanName(mkTo.value) || DEFAULT_CFG.to;
+      cfg.from = cleanName(mkFrom.value) || DEFAULT_CFG.from;
+      cfg.nick = cleanName(mkNick.value,8);
+      var a = parseInt(mkAge.value,10);
+      cfg.age = (a >= 1 && a <= 120) ? a : DEFAULT_CFG.age;
+      cfg.msg = cleanMsg(mkMsg.value);
+      applyConfig();
+    });
+  });
+  document.getElementById("mkBase").addEventListener("input",updateMakerPreview);
+  document.getElementById("mkCopyLink").addEventListener("click",function(){
+    var text = buildLink();
+    var isFull = text.charAt(0) !== "?";
+    function done(){
+      showToast(isFull ? "完整链接复制好了，直接发给她吧" : "链接参数复制好了，粘到分享链接后面发出去");
+      confettiRain();
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      mkLink.focus(); mkLink.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ showToast("复制没成功，长按上面那串参数也可以"); }
+    }
+  });
+  document.getElementById("mkReset").addEventListener("click",function(){
+    cfg = {to:DEFAULT_CFG.to,from:DEFAULT_CFG.from,nick:"",age:DEFAULT_CFG.age,msg:""};
+    syncInputs(); applyConfig();
+    showToast("恢复默认了：XX · XX · 16岁");
+  });
+  document.getElementById("mkPreviewRecipient").addEventListener("click",function(){
+    recipientView = true;
+    applyConfig(); closeMaker();
+    showToast("收件人视角：入口已藏好，长按左上角标签可再打开");
+  });
+  /* 收件人视角下藏得很深：长按左上角章节标签才打开 */
+  var tag = document.getElementById("chapterTag"), pressTimer = null;
+  tag.addEventListener("pointerdown",function(){
+    clearTimeout(pressTimer);
+    pressTimer = setTimeout(function(){
+      if(navigator.vibrate) navigator.vibrate(14);
+      openMaker();
+    },650);
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+    tag.addEventListener(ev,function(){ clearTimeout(pressTimer); });
+  });
+  tag.addEventListener("contextmenu",function(e){ e.preventDefault(); });
 })();
 
 /* ---------- music box : Happy Birthday ---------- */
